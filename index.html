@@ -4,7 +4,7 @@
 <head>
 <!-- Copyright 2005 Macromedia, Inc. All rights reserved. -->
 <title>Product</title>
-<meta http-equiv="Content-Type" content="text/html; charset=gb2312" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <script language="JavaScript" type="text/javascript">
 //--------------- LOCALIZEABLE GLOBALS ---------------
 var d=new Date();
@@ -17,63 +17,94 @@ var TODAY = monthname[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear()
 <!--
 .STYLE1 {color: #FFFF00}
 .STYLE3 {color: #FFFF00; font-size: 24px; }
+.header-band {position:relative; height:127px; overflow:hidden; border:0; background:linear-gradient(180deg,#bcd6e6 0%,#dbe8e8 45%,#f0f2e6 72%,#cfd9b4 100%);}
+.header-band .scene {position:absolute; inset:0; overflow:hidden;}
+.header-band .scene div {position:absolute; border:0;}
+.header-band .scene-fade {left:0; right:0; bottom:0; height:46px; background:linear-gradient(180deg,rgba(192,223,253,0) 0%,rgba(192,223,253,.65) 55%,#C0DFFD 100%); pointer-events:none;}
+.header-band .sun {top:14px; left:14%; width:54px; height:54px; border-radius:50%; background:radial-gradient(circle,rgba(255,246,205,.95) 0%,rgba(255,240,190,.5) 45%,rgba(255,240,190,0) 72%); filter:blur(1px);}
+.header-band .hill-far {left:0; right:0; bottom:32px; height:80px; background:rgba(108,145,142,.42); clip-path:polygon(0 100%,0 62%,9% 38%,19% 60%,31% 26%,44% 55%,57% 33%,70% 58%,83% 30%,94% 55%,100% 42%,100% 100%); filter:blur(1px);}
+.header-band .hill-near {left:0; right:0; bottom:18px; height:64px; background:rgba(86,124,105,.5); clip-path:polygon(0 100%,0 70%,12% 45%,26% 68%,40% 40%,55% 66%,70% 44%,85% 65%,100% 48%,100% 100%); filter:blur(1px);}
+.header-band .field {left:0; right:0; bottom:0; height:44px; background:linear-gradient(180deg,rgba(176,200,140,.7),rgba(120,158,94,.85)); clip-path:polygon(0 26%,100% 8%,100% 100%,0 100%);}
+.header-band .tree {bottom:28px; width:14px; height:30px; background:rgba(72,105,78,.4); clip-path:polygon(50% 0,100% 100%,0 100%); filter:blur(.6px);}
+.header-band .tree-a {right:8%;}
+.header-band .tree-b {right:12%; bottom:26px; width:10px; height:22px; opacity:.8;}
+.header-band .house {right:22%; bottom:32px; width:26px; height:17px; background:rgba(245,240,225,.65);}
+.header-band .house::before {content:""; position:absolute; left:-4px; right:-4px; top:-8px; height:9px; background:rgba(120,90,75,.5); clip-path:polygon(50% 0,100% 100%,0 100%);}
+.header-band .mist {left:0; right:0; bottom:12px; height:64px; background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.7) 45%,rgba(255,255,255,.25) 75%,rgba(255,255,255,0) 100%); filter:blur(3px);}
+.header-band .header-content {position:relative; z-index:2; margin:0 auto;}
+.header-band .STYLE3, .header-band .STYLE1 {text-shadow:0 1px 4px rgba(30,50,40,.75);}
+.header-band .date-line {color:#BFE9FF; font-size:12px; text-shadow:0 1px 3px rgba(0,40,60,.85);}
+.header-band .date-line a {color:#BFE9FF;}
 -->
 </style>
 </head>
 <body bgcolor="#C0DFFD">
-<table width="100%" border="0" cellspacing="0" cellpadding="0">
-  <tr bgcolor="#3366CC">
-    <td width="382" colspan="2" rowspan="2" nowrap="nowrap"><img src="mm_travel_photo.jpg" alt="Header image" width="382" height="127" border="0" /></td>
-    <td width="378" height="63" align="center" valign="bottom" nowrap="nowrap" class="STYLE3" id="logo">Hanwencai &amp; nature</td>
-    <td width="100%">&nbsp;</td>
-  </tr>
-  <tr bgcolor="#3366CC">
-    <td height="64" id="tagline" valign="top" align="center"><span class="STYLE1">pagespace international</span></td>
-	<td width="100%">&nbsp;</td>
+<table width="100%" border="0" cellpadding="0" cellspacing="0">
+  <tr>
+    <td>
+      <div class="header-band">
+        <div class="scene">
+          <div class="sun"></div>
+          <div class="hill-far"></div>
+          <div class="hill-near"></div>
+          <div class="field"></div>
+          <div class="tree tree-a"></div>
+          <div class="tree tree-b"></div>
+          <div class="house"></div>
+          <div class="mist"></div>
+          <div class="scene-fade"></div>
+        </div>
+        <table width="972" border="0" cellpadding="0" cellspacing="0" class="header-content">
+          <tr>
+            <td width="382" rowspan="2" nowrap="nowrap">&nbsp;</td>
+            <td width="299" height="63" align="center" valign="bottom" nowrap="nowrap" class="STYLE3" id="logo">Hanwencai &amp; nature</td>
+            <td width="291">&nbsp;</td>
+          </tr>
+          <tr>
+            <td height="64" id="tagline" valign="top" align="center"><span class="STYLE1">pagespace internationnal</span><br />
+              <span id="dateformat" class="date-line"><a href="javascript:;">Date</a>: <script language="JavaScript" type="text/javascript">document.write(TODAY);</script></span></td>
+            <td width="291">&nbsp;</td>
+          </tr>
+        </table>
+      </div>
+    </td>
   </tr>
   <tr>
-    <td colspan="4" bgcolor="#003366"><img src="mm_spacer.gif" alt="" width="1" height="1" border="0" /></td>
-  </tr>
-
-  <tr bgcolor="#CCFF99">
-  	<td>&nbsp;</td>
-  	<td colspan="3" id="dateformat" height="25"><a href="javascript:;">Date</a>: 
-    <script language="JavaScript" type="text/javascript">
-      document.write(TODAY);	</script>	</td>
-  </tr>
- <tr>
-    <td colspan="4" bgcolor="#003366"><img src="mm_spacer.gif" alt="" width="1" height="1" border="0" /></td>
-  </tr>
- <tr>
-    <td width="40">&nbsp;</td>
-    <td colspan="2" valign="top">&nbsp;<br />
-    &nbsp;<br />
-    <table border="0" cellspacing="0" cellpadding="2" width="610">
+    <td align="center">
+      <table width="972" border="0" cellpadding="0" cellspacing="0">
         <tr>
-          <td class="pageName" colspan="3">Here is Hanwencai'Page<br />
-		  &nbsp;<br />		  </td>
+          <td width="40">&nbsp;</td>
+          <td colspan="2" valign="top">&nbsp;<br />
+          &nbsp;<br />
+          <table border="0" cellspacing="0" cellpadding="2" width="616">
+            <tr>
+              <td class="pageName" colspan="3">Here is Hanwencai'Page<br />
+              &nbsp;<br />          </td>
+            </tr>
+            <tr>
+              <td width="304" height="250" rowspan="2" align="center" class="subHeader"><img src="mm_product_lg.gif" alt="large product photo" border="0" /></td>
+              <td width="23" rowspan="2">&nbsp;</td>
+              <td width="277" class="subHeader">Introduction<br />
+              <br />          </td>
+            </tr>
+            <tr>
+              <td valign="top" class="bodyText"><p>Chinese veterinary professionals.
+            </p>
+                <p>Guangdong，China.  </p>
+                <p><strong>[Officialside:<a href="http://hanwencai.cn/">http://hanwencai.cn</a>]</strong></p></td>
+            </tr>
+          </table>
+          </td>
+          <td width="291">&nbsp;</td>
         </tr>
         <tr>
-          <td width="320" height="250" rowspan="2" align="center" class="subHeader"><img src="mm_product_lg.gif" alt="large product photo" border="0" /></td>
-          <td width="30" rowspan="2">&nbsp;</td>
-          <td width="260" class="subHeader">Introduction<br />
-		  <br />          </td>
+          <td width="40">&nbsp;</td>
+          <td width="342">&nbsp;</td>
+          <td width="299">&nbsp;</td>
+          <td width="291">&nbsp;</td>
         </tr>
-        <tr>
-          <td valign="top" class="bodyText"><p>Chinese veterinary professionals.
-        </p>
-            <p>Guangdong，China.  </p>
-            <p><strong>[Officialside:<a href="http://hanwencai.cn/">http://hanwencai.cn</a>]</strong></p></td>
-        </tr>
-      </table>	  </td>
-      <td width="100%">&nbsp;</td>
-  </tr>
-
- <tr>
-    <td width="40">&nbsp;</td>
-    <td width="342">&nbsp;</td>
-    <td width="378">&nbsp;</td>
-	<td width="100%">&nbsp;</td>
+      </table>
+    </td>
   </tr>
 </table>
 </body>
